@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}ЕГЭ · Рынок: спрос и предложение{% endblock %}
+
+{% block content %}
+  <header class="hero-gradient py-5 mb-5">
+    <div class="container hero-inner">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-7">
+          <p class="text-uppercase small fw-semibold mb-2 opacity-75 tracking-wide">Подготовка к ЕГЭ</p>
+          <h1 class="display-5 fw-bold font-display mb-3">Типовые задания по модели спроса и предложения</h1>
+          <p class="lead mb-4 opacity-90 pe-lg-4">
+            Четыре базовых ситуации на потребительском рынке: сдвиг кривой предложения (вправо и влево) и сдвиг кривой спроса (влево и вправо) при неизменении второй кривой. Ниже — ваши формулировки и соответствующие графики по порядку.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            {% for s in sections %}
+              <a class="btn btn-light btn-sm fw-semibold text-dark shadow-sm" href="#{{ s.id }}">{{ s.badge }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hint-box p-4">
+            <p class="mb-2 fw-semibold text-dark">Подсказка для ответа</p>
+            <p class="mb-0 small text-muted">
+              Определите, какая кривая сдвинулась и в какую сторону, затем опишите изменение равновесной цены (P) и равновесного количества (Q) на рынке. Сопоставьте ситуацию с причиной из списка в задании экзамена.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    {% for s in sections %}
+      <section id="{{ s.id }}" class="section-block mb-5">
+        <div class="section-card">
+          <div class="card-header-custom">
+            <span class="badge-soft">{{ s.badge }}</span>
+            <h2 class="h4 font-display fw-bold mt-2 mb-1">{{ s.title }}</h2>
+            <p class="text-muted mb-0 small">{{ s.lead }}</p>
+          </div>
+          <div class="card-body p-4">
+            <div class="row g-4">
+              <div class="col-lg-5">
+                <p class="small text-uppercase text-muted fw-semibold mb-2">График к блоку</p>
+                <div class="graph-frame">
+                  <img
+                    src="{{ url_for('static', filename='img/' ~ s.graph) }}"
+                    alt="График: {{ s.title }}"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <p class="small text-uppercase text-muted fw-semibold mb-3">Задания</p>
+                {% for t in s.tasks %}
+                  <div class="task-item">
+                    <p class="mb-0">
+                      <span class="task-num">{{ loop.index }}</span>
+                      {{ t }}
+                    </p>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    {% endfor %}
+  </main>
+{% endblock %}
