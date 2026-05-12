@@ -36,11 +36,12 @@
         </button>
         <div class="collapse navbar-collapse" id="navMain">
           <ul class="navbar-nav ms-auto gap-lg-2">
-            {% for s in sections %}
-              <li class="nav-item">
-                <a class="nav-link" href="#{{ s.id }}">{{ s.badge }}</a>
-              </li>
-            {% endfor %}
+            <li class="nav-item">
+              <a class="nav-link fw-semibold" href="#tasks-list">Список заданий</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold" href="#quiz-result">Узнать результат</a>
+            </li>
           </ul>
         </div>
       </div>
